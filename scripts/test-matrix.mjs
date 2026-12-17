@@ -81,9 +81,9 @@ export const LEGS = [
   { id: "zod 3.25 (pnpm)", pm: "pnpm", ai: "5.0.265", mcp: "0.0.35", zod: "3.25.76", install: "loud", outcome: "old-zod-pnpm" },
   { id: "zod 4.1 (pnpm)", pm: "pnpm", ai: "6.0.290", mcp: "1.0.85", zod: "4.1.13", install: "loud", outcome: "old-zod-pnpm" },
   { id: "zod 3.25 (npm)", pm: "npm", ai: "7.0.113", mcp: "2.0.57", zod: "3.25.76", install: "refused", outcome: "surface-error" },
-  { id: "ai 5 + @ai-sdk/mcp latest", pm: "pnpm", ai: "5.0.265", mcp: "latest", zod: "4.6.5", install: "ok", outcome: "config-error:incompatible_ai_versions" },
-  { id: "control: zod 4 (pnpm)", pm: "pnpm", ai: "6.0.290", mcp: "1.0.85", zod: "4.6.5", install: "ok", outcome: "ok" },
-  { id: "control: zod 4 (npm)", pm: "npm", ai: "7.0.113", mcp: "2.0.57", zod: "4.6.5", install: "ok", outcome: "ok" },
+  { id: "ai 5 + @ai-sdk/mcp latest", pm: "pnpm", ai: "5.0.265", mcp: "latest", zod: "4.6.7", install: "ok", outcome: "config-error:incompatible_ai_versions" },
+  { id: "control: zod 4 (pnpm)", pm: "pnpm", ai: "6.0.290", mcp: "1.0.85", zod: "4.6.7", install: "ok", outcome: "ok" },
+  { id: "control: zod 4 (npm)", pm: "npm", ai: "7.0.113", mcp: "2.0.57", zod: "4.6.7", install: "ok", outcome: "ok" },
 ];
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
