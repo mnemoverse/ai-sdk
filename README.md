@@ -11,12 +11,12 @@
 - **Safe by default.** The API key never reaches the model, writes into a shared room need approval on ai 6 and 7, and a tool that a new MCP release adds stays hidden until this package classifies it.
 - **Kept current.** Every MCP release is picked up by an automated bump, tested against ai 5, 6 and 7, and published with npm provenance. A bump whose tests fail opens an issue and waits for a person, and so does a release that adds, removes or renames a tool.
 
-Surface: `@mnemoverse/mcp-memory-server` 0.18.0. [What the surface version means](#versions-own-semver-plus-the-surface-version).
+Surface: `@mnemoverse/mcp-memory-server` 0.18.2. [What the surface version means](#versions-own-semver-plus-the-surface-version).
 
 ## Install
 
 ```sh
-pnpm add @mnemoverse/ai-sdk ai@^7 @ai-sdk/mcp@^2 zod@^4.6.5
+pnpm add @mnemoverse/ai-sdk ai@^7 @ai-sdk/mcp@^2 zod@^4.6.7
 ```
 
 On ai 6 use `ai@ai-v6 @ai-sdk/mcp@ai-v6`, on ai 5 `ai@ai-v5 @ai-sdk/mcp@ai-v5` ([supported versions](#supported-versions)). Requires Node.js 22.12 or later, ESM or CommonJS. Get an API key (`mk_live_…`) in the [Mnemoverse console](https://console.mnemoverse.com).
@@ -64,11 +64,11 @@ The AI SDK's MCP client ships in `@ai-sdk/mcp`, and its major must match your `a
 
 ```sh
 # ai 7
-pnpm add @mnemoverse/ai-sdk ai@^7 @ai-sdk/mcp@^2 zod@^4.6.5
+pnpm add @mnemoverse/ai-sdk ai@^7 @ai-sdk/mcp@^2 zod@^4.6.7
 # ai 6
-pnpm add @mnemoverse/ai-sdk ai@ai-v6 @ai-sdk/mcp@ai-v6 zod@^4.6.5
+pnpm add @mnemoverse/ai-sdk ai@ai-v6 @ai-sdk/mcp@ai-v6 zod@^4.6.7
 # ai 5
-pnpm add @mnemoverse/ai-sdk ai@ai-v5 @ai-sdk/mcp@ai-v5 zod@^4.6.5
+pnpm add @mnemoverse/ai-sdk ai@ai-v5 @ai-sdk/mcp@ai-v5 zod@^4.6.7
 ```
 
 | `ai` | `@ai-sdk/mcp` | npm dist-tag | tested with |
@@ -80,7 +80,7 @@ pnpm add @mnemoverse/ai-sdk ai@ai-v5 @ai-sdk/mcp@ai-v5 zod@^4.6.5
 Two requirements are checked when the tools are created, because the package managers cannot enforce them:
 
 - **The `ai` / `@ai-sdk/mcp` pair.** A bare `pnpm add @ai-sdk/mcp` installs 2.x even in an ai 5 or ai 6 project, without a peer warning. With ai 5, every tool call would then fail inside the AI SDK and never reach Mnemoverse. Any pair outside the table is refused with `MnemoverseConfigError` (`incompatible_ai_versions`), and the message names the install that fixes it.
-- **zod `^4.6.5`,** the range `@mnemoverse/mcp-memory-server` declares for its tool schemas. The MCP server that runs in your process converts those schemas to JSON Schema with the zod your install gives `@modelcontextprotocol/sdk`. An older zod (3.25, 4.0, 4.1, 4.2) silently drops the descriptions or the limits the model should see. `zod` is therefore a peer dependency: npm refuses a conflicting install, and pnpm warns about it. If the schemas are degraded anyway, creating the tools fails with `MnemoverseSurfaceError`.
+- **zod `^4.6.7`,** the range `@mnemoverse/mcp-memory-server` declares for its tool schemas. The MCP server that runs in your process converts those schemas to JSON Schema with the zod your install gives `@modelcontextprotocol/sdk`. An older zod (3.25, 4.0, 4.1, 4.2) silently drops the descriptions or the limits the model should see. `zod` is therefore a peer dependency: npm refuses a conflicting install, and pnpm warns about it. If the schemas are degraded anyway, creating the tools fails with `MnemoverseSurfaceError`.
 
 It works from ESM and from CommonJS (`require(esm)`). `SERVER_INSTRUCTIONS` is the server's own text: it covers memory, rooms as `domain` addresses and Vault aliases, but does not name the room tools, which are exposed only on request. Its last sentence refers to the server's `setup_memory` prompt, which MCP clients offer; this package exposes tools, not prompts, so put your memory rules in your own system prompt.
 
@@ -240,7 +240,7 @@ console.log(`@mnemoverse/ai-sdk ${VERSION} (surface ${SURFACE_VERSION})`);
 | Class | When |
 |---|---|
 | `MnemoverseConfigError` | `createMnemoverseTools` refused the options or the installed AI SDK. `code` is one of `missing_key`, `placeholder_key`, `unsendable_key`, `insecure_base_url`, `invalid_option`, `invalid_domain`, `unknown_tool`, `empty_tools`, `tool_not_allowed_with_domain`, `browser_runtime` or `incompatible_ai_versions`. |
-| `MnemoverseSurfaceError` | The tools the model would see are not the package's. Either the listed schemas lost descriptions or limits (the install paired `@modelcontextprotocol/sdk` with a zod outside `^4.6.5`), or the installed MCP package does not expose what the policy expects. The exact pin and the zod peer make both unreachable in a normal install. |
+| `MnemoverseSurfaceError` | The tools the model would see are not the package's. Either the listed schemas lost descriptions or limits (the install paired `@modelcontextprotocol/sdk` with a zod outside `^4.6.7`), or the installed MCP package does not expose what the policy expects. The exact pin and the zod peer make both unreachable in a normal install. |
 | `ApiError`, `NetworkError`, `UnreadableBodyError` | The package's own classes, re-exported. Tools never throw them at you: the package turns them into `isError` results with its own text. |
 
 ## Development
