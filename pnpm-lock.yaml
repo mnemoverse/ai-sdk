@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@mnemoverse/mcp-memory-server':
-        specifier: 0.19.0
-        version: 0.19.0
+        specifier: 0.20.0
+        version: 0.20.0
       '@modelcontextprotocol/sdk':
         specifier: ^1.32.1
         version: 1.32.2(zod@4.6.7)
@@ -270,8 +270,8 @@ packages:
   '@loaderkit/resolve@1.0.6':
     resolution: {integrity: sha512-G8FdIoF5CypfwmD9rl8BXod5HDn8JqB0CCNBXDTaRZ+yRYhARrrSToX1zg1zy9jX3zLqigsELwhT4gNtkdQAUg==}
 
-  '@mnemoverse/mcp-memory-server@0.19.0':
-    resolution: {integrity: sha512-54dkMw5fKhSqkph5ZqvcRa6dy6driZxYIuccFX+GZTzQrh6Z1srqHPEt1vLKO9oegRmBAMjUnQ/ULEGkDK2oMw==}
+  '@mnemoverse/mcp-memory-server@0.20.0':
+    resolution: {integrity: sha512-7i4WV9+/q9cuIaxmi45zYPT0A85taX3BuzvirL/IYat2CV+DM1teHLvmxZTmGtcmVD8LiRQUimfvjL04EHnWdw==}
     engines: {node: '>=18'}
     hasBin: true
 
@@ -1703,7 +1703,7 @@ snapshots:
     dependencies:
       '@braidai/lang': 1.1.2
 
-  '@mnemoverse/mcp-memory-server@0.19.0':
+  '@mnemoverse/mcp-memory-server@0.20.0':
     dependencies:
       '@modelcontextprotocol/sdk': 1.32.2(zod@4.6.7)
       zod: 4.6.7
