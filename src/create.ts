@@ -54,12 +54,11 @@ export interface MnemoverseToolsOptions {
    * Pin every domain-scoped tool to this domain (or `xroom:` room address).
    * The domain the model sends is replaced by the pin before the call reaches
    * the handler. Under a pin, 'all' leaves out the account-wide tools
-   * (memory_stats, memory_list_rooms, vault_list) and naming one throws, as
-   * does naming a room-changing tool. memory_feedback and memory_graph are
-   * kept only under an `xroom:` pin; under any other pin they are left out and
-   * naming one throws. A
-   * pin scopes what the model reads and writes; it is NOT an access boundary:
-   * give each end user their own key.
+   * (memory_stats, memory_list_rooms, vault_list, memory_history) and naming
+   * one throws, as does naming a room-changing tool. memory_feedback and
+   * memory_graph are kept only under an `xroom:` pin; under any other pin they
+   * are left out and naming one throws. A pin scopes what the model reads and
+   * writes; it is NOT an access boundary: give each end user their own key.
    */
   domain?: string;
   /**

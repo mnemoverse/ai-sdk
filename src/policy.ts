@@ -23,8 +23,10 @@
  *                'all' and naming it throws (fail closed).
  *   account      answers for the whole account and ignores `domain`
  *                (memory_stats lists every domain; room and vault lists are
- *                account-wide). Excluded from 'all' under a pin; naming one
- *                under a pin throws.
+ *                account-wide; memory_history (0.22) takes any memory's id and
+ *                returns every revision's text, whatever domain it is in).
+ *                Excluded from 'all' under a pin; naming one under a pin
+ *                throws.
  *   room-admin   changes room membership. Opt-in only: never part of 'all';
  *                refused under a pin. On ai 6 and 7 they need tool approval
  *                by default (src/approval.ts).
@@ -46,6 +48,7 @@ export const TOOL_CLASSES = Object.freeze({
   memory_stats: "account",
   memory_list_rooms: "account",
   vault_list: "account",
+  memory_history: "account",
   memory_create_room: "room-admin",
   memory_invite_to_room: "room-admin",
   memory_join_room: "room-admin",

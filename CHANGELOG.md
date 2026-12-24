@@ -8,6 +8,18 @@ surface version.
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-24
+
+Surface: `@mnemoverse/mcp-memory-server` 0.22.0.
+
+### Added
+
+- `memory_history`, new in `@mnemoverse/mcp-memory-server` 0.22.0: every revision of one memory, oldest to newest, and which one is current. It is read-only and part of `'all'`. Its class is account-wide, because it takes any memory's id and has no `domain` to pin: under a pinned `domain` it is left out, and naming it throws.
+
+### Changed
+
+- Exposes the MCP surface of `@mnemoverse/mcp-memory-server` 0.22.0 (was 0.21.0): `memory_write` takes `occurred_at`, the date a one-time event happened, and reads show it. See that release's notes for the rest.
+
 ## [0.8.0] - 2026-12-20
 
 Surface: `@mnemoverse/mcp-memory-server` 0.21.0.
@@ -187,7 +199,8 @@ The first release.
   - consumer legs: the packed package in pnpm and npm apps with zod 3.25 and 4.1, and with ai 5 next to the latest `@ai-sdk/mcp`, must each fail loudly at install and at creation, next to a supported pnpm and npm install;
   - CJS and ESM smoke tests.
 
-[Unreleased]: https://github.com/mnemoverse/ai-sdk/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/mnemoverse/ai-sdk/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/mnemoverse/ai-sdk/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/mnemoverse/ai-sdk/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/mnemoverse/ai-sdk/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/mnemoverse/ai-sdk/compare/v0.5.1...v0.6.0
