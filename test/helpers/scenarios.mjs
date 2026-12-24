@@ -261,6 +261,49 @@ export const SCENARIOS = [
     },
   },
   {
+    id: "history of a memory replaced once",
+    tool: "memory_history",
+    args: { memory_id: "6f1d2c3b-4a59-4e68-8b7c-9d0e1f2a3b4c" },
+    routes: {
+      "GET /memory/atoms/6f1d2c3b-4a59-4e68-8b7c-9d0e1f2a3b4c/chain": {
+        json: {
+          revisions: [
+            {
+              id: "6f1d2c3b-4a59-4e68-8b7c-9d0e1f2a3b4c",
+              content: "The team meets on Tuesday",
+              domain: "project:acme",
+              concepts: ["meeting"],
+              created_at: "2026-09-01T10:00:00Z",
+              supersedes: [],
+              superseded_by: "7a2e3d4c-5b6a-4f79-9c8d-0e1f2a3b4c5d",
+              is_head: false,
+            },
+            {
+              id: "7a2e3d4c-5b6a-4f79-9c8d-0e1f2a3b4c5d",
+              content: "The team meets on Thursday",
+              domain: "project:acme",
+              concepts: ["meeting"],
+              created_at: "2026-10-01T10:00:00Z",
+              supersedes: ["6f1d2c3b-4a59-4e68-8b7c-9d0e1f2a3b4c"],
+              superseded_by: null,
+              is_head: true,
+            },
+          ],
+          dangling: [],
+          truncated: false,
+        },
+      },
+    },
+  },
+  {
+    id: "history of an unknown id",
+    tool: "memory_history",
+    args: { memory_id: "00000000-0000-4000-8000-000000000000" },
+    routes: {
+      "GET /memory/atoms/00000000-0000-4000-8000-000000000000/chain": { status: 404, json: { detail: "Atom not found" } },
+    },
+  },
+  {
     id: "create room",
     tool: "memory_create_room",
     args: { name: "Team notes", description: "Shared decisions" },

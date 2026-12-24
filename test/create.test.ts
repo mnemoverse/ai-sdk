@@ -159,6 +159,28 @@ describe("pinned domain", () => {
     expect(bodies).toEqual([ROOM, ROOM]);
   });
 
+  // memory_history (0.22) takes any memory's id and has no domain to pin, so
+  // under a pin it would show the model revisions stored outside it. Fail
+  // closed under every pin, an xroom: one included: a room entry has no history.
+  it.each([["user:alice"], ["xroom:room_01ABC"]])(
+    "naming memory_history under the pin %j throws tool_not_allowed_with_domain, and 'all' leaves it out",
+    async (domain) => {
+      const fixture = fixtureFetch({});
+      const error = await rejection(
+        createMnemoverseTools({ apiKey: VALID_KEY, domain, tools: ["memory_read", "memory_history"], fetch: fixture.fetch }),
+      );
+      expect(error.code).toBe("tool_not_allowed_with_domain");
+      expect(error.message).toContain("memory_history");
+      expect(error.message).toContain("whole account");
+      expect(fixture.calls).toHaveLength(0);
+      expect(names(await create({ apiKey: VALID_KEY, domain }))).not.toContain("memory_history");
+    },
+  );
+
+  it("'all' without a pin includes memory_history", async () => {
+    expect(names(await create({ apiKey: VALID_KEY }))).toContain("memory_history");
+  });
+
   it("naming memory_feedback under an xroom: pin is allowed", async () => {
     const set = await create({ apiKey: VALID_KEY, domain: ROOM, tools: ["memory_feedback"] });
     expect(names(set)).toEqual(["memory_feedback"]);
@@ -414,7 +436,7 @@ describe("the policy tables cannot be changed after import", () => {
 describe("room approval: shared-room content is untrusted", () => {
   const approvalOf = (set: MnemoverseTools, name: string) =>
     (toolOf(set, name) as { needsApproval?: unknown }).needsApproval;
-  const NO_APPROVAL = ["memory_read", "memory_list_recent", "memory_feedback", "memory_graph", "memory_stats", "memory_list_rooms", "vault_list"];
+  const NO_APPROVAL = ["memory_read", "memory_list_recent", "memory_feedback", "memory_graph", "memory_stats", "memory_list_rooms", "vault_list", "memory_history"];
 
   it.runIf(AI_MAJOR >= 6)("ai 6+: by default, memory_write into a room and the room-changing tools need approval", async () => {
     const set = await create({ apiKey: VALID_KEY, tools: [...MEMORY_TOOL_NAMES] });

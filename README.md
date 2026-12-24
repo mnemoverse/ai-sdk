@@ -11,7 +11,7 @@
 - **Safe by default.** The API key never reaches the model, writes into a shared room need approval on ai 6 and 7, and a tool that a new MCP release adds stays hidden until this package classifies it.
 - **Kept current.** Every MCP release is picked up by an automated bump, tested against ai 5, 6 and 7, and published with npm provenance. A bump whose tests fail opens an issue and waits for a person, and so does a release that adds, removes or renames a tool.
 
-Surface: `@mnemoverse/mcp-memory-server` 0.21.0. [What the surface version means](#versions-own-semver-plus-the-surface-version).
+Surface: `@mnemoverse/mcp-memory-server` 0.22.0. [What the surface version means](#versions-own-semver-plus-the-surface-version).
 
 ## Install
 
@@ -153,7 +153,7 @@ Every tool has one of four classes. The class decides whether `'all'` includes i
   - In `'all'`: yes.
   - Under an `xroom:` pin: the pin replaces the model's `domain`.
   - Under any other pin: excluded; naming one throws.
-- **account-wide**: `memory_stats`, `memory_list_rooms`, `vault_list`.
+- **account-wide**: `memory_stats`, `memory_list_rooms`, `vault_list`, `memory_history`.
   - In `'all'`: yes, when nothing is pinned.
   - Under any pin: excluded; naming one throws.
 - **room-changing**: `memory_create_room`, `memory_invite_to_room`, `memory_join_room`.
@@ -167,6 +167,8 @@ The descriptions are the package's. Read them in `memory.tools[name].description
 A pin replaces `domain` in the arguments before the package's handler runs. So the tool call works on the pinned store, and a `domain` the model makes up can neither widen the scope nor fail the call.
 
 `memory_feedback` and `memory_graph` use their `domain` only to route a call to a shared room, so only an `xroom:` pin scopes them. Under any other pin `memory_feedback` would rate memories by id anywhere in the key's own store, and `memory_graph` would read the association graph of the key's whole account, both outside the pinned domain, so they are left out of `'all'` and naming one throws. The room test is the API's own: the pin must start with exactly `xroom:`, with no leading space and in lower case.
+
+`memory_history` takes the id of any memory and returns the text of all its revisions, wherever in the account they are stored. It has no `domain` to pin, so it is account-wide: a pin leaves it out.
 
 **The pin scopes the tool calls, not the package's diagnostic text.** When `memory_read` or `memory_list_recent` finds nothing, the package explains the empty result. That explanation is the package's behaviour, not this package's: for a plain domain it looks up the account-wide domain list, and for an `xroom:` address the account's room list. Its text can name a store outside the pin, for example a domain whose name differs from a plain-domain pin only in letter case. If the model must not learn that such a store exists, a pin is not enough: give each end user their own key.
 
