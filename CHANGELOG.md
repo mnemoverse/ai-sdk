@@ -8,6 +8,14 @@ surface version.
 
 ## [Unreleased]
 
+## [0.9.1] - 2026-12-25
+
+Surface: `@mnemoverse/mcp-memory-server` 0.22.1.
+
+### Changed
+
+- Exposes the MCP surface of `@mnemoverse/mcp-memory-server` 0.22.1 (was 0.22.0). See that release's notes for what changed in the tools.
+
 ## [0.9.0] - 2026-12-24
 
 Surface: `@mnemoverse/mcp-memory-server` 0.22.0.
@@ -199,7 +207,8 @@ The first release.
   - consumer legs: the packed package in pnpm and npm apps with zod 3.25 and 4.1, and with ai 5 next to the latest `@ai-sdk/mcp`, must each fail loudly at install and at creation, next to a supported pnpm and npm install;
   - CJS and ESM smoke tests.
 
-[Unreleased]: https://github.com/mnemoverse/ai-sdk/compare/v0.9.0...HEAD
+[Unreleased]: https://github.com/mnemoverse/ai-sdk/compare/v0.9.1...HEAD
+[0.9.1]: https://github.com/mnemoverse/ai-sdk/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/mnemoverse/ai-sdk/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/mnemoverse/ai-sdk/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/mnemoverse/ai-sdk/compare/v0.6.0...v0.7.0
